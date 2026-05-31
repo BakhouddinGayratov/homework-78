@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Blog{% endblock %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; }
+        nav { display: flex; gap: 16px; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid #ddd; }
+        nav a { text-decoration: none; color: #333; }
+        nav a:hover { color: #007bff; }
+        .btn { padding: 6px 14px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; font-size: 14px; }
+        .btn-primary { background: #007bff; color: white; }
+        .btn-danger { background: #dc3545; color: white; }
+        .btn-secondary { background: #6c757d; color: white; }
+        .messages { list-style: none; padding: 0; }
+        .messages li { padding: 10px; margin-bottom: 8px; border-radius: 4px; background: #d4edda; color: #155724; }
+        input, textarea, select { width: 100%; padding: 8px; margin-top: 4px; margin-bottom: 12px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        label { font-weight: bold; font-size: 14px; }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="{% url 'post_list' %}"><strong>Blog</strong></a>
+    {% if user.is_authenticated %}
+        <span>Salom, {{ user.username }} ({{ user.role }})</span>
+        {% if user.is_teacher_or_admin %}
+            <a href="{% url 'post_create' %}">+ Yangi post</a>
+        {% endif %}
+        <a href="{% url 'logout' %}">Chiqish</a>
+    {% else %}
+        <a href="{% url 'login' %}">Kirish</a>
+        <a href="{% url 'register' %}">Ro'yxatdan o'tish</a>
+    {% endif %}
+</nav>
+
+{% if messages %}
+<ul class="messages">
+    {% for msg in messages %}<li>{{ msg }}</li>{% endfor %}
+</ul>
+{% endif %}
+
+{% block content %}{% endblock %}
+</body>
+</html>

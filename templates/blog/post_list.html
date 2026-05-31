@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Postlar ro'yxati{% endblock %}
+{% block content %}
+<h2>Barcha postlar</h2>
+{% if posts %}
+    {% for post in posts %}
+    <div style="border:1px solid #eee; padding:16px; margin-bottom:16px; border-radius:6px;">
+        <h3><a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a></h3>
+        <small>{{ post.author.username }} &mdash; {{ post.created_at|date:"d.m.Y H:i" }}</small>
+        <p>{{ post.body|truncatewords:30 }}</p>
+    </div>
+    {% endfor %}
+{% else %}
+    <p>Hozircha postlar yo'q.</p>
+{% endif %}
+{% endblock %}

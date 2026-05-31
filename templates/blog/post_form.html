@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}{{ action }} post{% endblock %}
+{% block content %}
+<h2>{{ action }} post</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Saqlash</button>
+    <a href="{% url 'post_list' %}" class="btn btn-secondary">Bekor qilish</a>
+</form>
+{% endblock %}
